@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory Management System</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f4f7fc;
+      color: #333;
+      padding: 20px;
+    }
+    h1 {
+      color: #4CAF50;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Form Layout */
+    .form-container {
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      margin-bottom: 40px;
+    }
+    .form-container input,
+    .form-container button {
+      padding: 10px;
+      margin: 10px 0;
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    .form-container button {
+      background-color: #4CAF50;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background-color 0.3s;
+    }
+    .form-container button:hover {
+      background-color: #45a049;
+    }
+
+    /* Product Table Layout */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background-color: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    table th,
+    table td {
+      padding: 12px;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+    }
+    table th {
+      background-color: #4CAF50;
+      color: white;
+    }
+    table td {
+      background-color: #f9f9f9;
+    }
+    table tr:nth-child(even) td {
+      background-color: #f1f1f1;
+    }
+    table button {
+      padding: 6px 12px;
+      margin: 2px;
+      background-color: #FF6347;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    table button:hover {
+      background-color: #e55347;
+    }
+    table button:active {
+      background-color: #d43f39;
+    }
+
+    /* Responsive Styles */
+    @media (min-width: 768px) {
+      .form-container {
+        display: flex;
+        justify-content: space-between;
+      }
+      .form-container input {
+        width: 48%;
+      }
+      .form-container button {
+        width: 100%;
+      }
+    }
+
+    /* Mobile responsiveness */
+    @media (max-width: 768px) {
+      .form-container {
+        display: block;
+      }
+      table {
+        font-size: 14px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Inventory Management System</h1>
+
+    <div class="form-container">
+      <div>
+        <label for="productName">Product Name:</label>
+        <input type="text" id="productName" placeholder="Enter product name">
+      </div>
+      <div>
+        <label for="productPrice">Price:</label>
+        <input type="number" id="productPrice" placeholder="Enter product price">
+      </div>
+      <div>
+        <label for="productQuantity">Quantity:</label>
+        <input type="number" id="productQuantity" placeholder="Enter quantity">
+      </div>
+      <div>
+        <button onclick="addProduct()">Add Product</button>
+      </div>
+    </div>
+
+    <h2>Product List</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Price</th>
+          <th>Quantity</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="productTable">
+        <!-- Product rows will go here -->
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    // Product class to define product properties
+    class Product {
+      constructor(name, price, quantity) {
+        this.name = name;
+        this.price = price;
+        this.quantity = quantity;
+      }
+    }
+
+    // Inventory class to manage the products
+    class Inventory {
+      constructor() {
+        this.products = this.loadProducts();
+      }
+
+      // Load products from LocalStorage or initialize empty array
+      loadProducts() {
+        const storedProducts = localStorage.getItem('products');
+        return storedProducts ? JSON.parse(storedProducts) : [];
+      }
+
+      // Save products to LocalStorage
+      saveProducts() {
+        localStorage.setItem('products', JSON.stringify(this.products));
+      }
+
+      // Add a new product to inventory
+      addProduct(product) {
+        this.products.push(product);
+        this.saveProducts();
+      }
+
+      // Edit an existing product
+      editProduct(index, updatedProduct) {
+        this.products[index] = updatedProduct;
+        this.saveProducts();
+      }
+
+      // Delete a product
+      deleteProduct(index) {
+        this.products.splice(index, 1);
+        this.saveProducts();
+      }
+
+      // Display all products in the table
+      displayProducts() {
+        const productTable = document.getElementById('productTable');
+        productTable.innerHTML = ''; // Clear the existing rows
+
+        this.products.forEach((product, index) => {
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td>${product.name}</td>
+            <td>${product.price}</td>
+            <td>${product.quantity}</td>
+            <td>
+              <button onclick="editProduct(${index})">Edit</button>
+              <button onclick="deleteProduct(${index})">Delete</button>
+            </td>
+          `;
+          productTable.appendChild(row);
+        });
+      }
+    }
+
+    // Create an inventory instance
+    const inventory = new Inventory();
+    inventory.displayProducts();
+
+    // Function to add product
+    function addProduct() {
+      const name = document.getElementById('productName').value;
+      const price = parseFloat(document.getElementById('productPrice').value);
+      const quantity = parseInt(document.getElementById('productQuantity').value);
+
+      if (name && !isNaN(price) && !isNaN(quantity)) {
+        const newProduct = new Product(name, price, quantity);
+        inventory.addProduct(newProduct);
+        inventory.displayProducts();
+        clearInputs();
+      } else {
+        alert("Please fill in all fields correctly.");
+      }
+    }
+
+    // Function to clear input fields
+    function clearInputs() {
+      document.getElementById('productName').value = '';
+      document.getElementById('productPrice').value = '';
+      document.getElementById('productQuantity').value = '';
+    }
+
+    // Function to delete a product
+    function deleteProduct(index) {
+      inventory.deleteProduct(index);
+      inventory.displayProducts();
+    }
+
+    // Function to edit a product
+    function editProduct(index) {
+      const name = prompt("Enter new product name:", inventory.products[index].name);
+      const price = parseFloat(prompt("Enter new price:", inventory.products[index].price));
+      const quantity = parseInt(prompt("Enter new quantity:", inventory.products[index].quantity));
+
+      if (name && !isNaN(price) && !isNaN(quantity)) {
+        const updatedProduct = new Product(name, price, quantity);
+        inventory.editProduct(index, updatedProduct);
+        inventory.displayProducts();
+      } else {
+        alert("Please provide valid information.");
+      }
+    }
+  </script>
+
+</body>
+  </html>
+  
