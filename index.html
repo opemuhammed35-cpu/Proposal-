@@ -13,12 +13,30 @@
 
     <div class="card">
         <h2>Add Product</h2>
+
         <div class="form-grid">
             <input type="text" id="name" placeholder="Product Name">
-            <input type="text" id="category" placeholder="Category">
+
+            <select id="category">
+                <option value="">Select Category</option>
+                <option>Groceries</option>
+                <option>Electronics</option>
+                <option>Clothing</option>
+                <option>Footwear</option>
+                <option>Cosmetics</option>
+                <option>Pharmacy</option>
+                <option>Stationery</option>
+                <option>Beverages</option>
+                <option>Household Items</option>
+                <option>Fruits & Vegetables</option>
+                <option>Hardware</option>
+                <option>Others</option>
+            </select>
+
             <input type="number" id="quantity" placeholder="Quantity">
             <input type="number" id="price" placeholder="Price">
         </div>
+
         <button class="primary" onclick="inventory.addProduct()">Add Product</button>
     </div>
 
@@ -31,11 +49,11 @@
         <table>
             <thead>
                 <tr>
-                    <th>Name</th>
+                    <th>Product</th>
                     <th>Category</th>
-                    <th>Qty</th>
+                    <th>Qty Remaining</th>
                     <th>Price</th>
-                    <th>Status</th>
+                    <th>Stock Status</th>
                     <th>Actions</th>
                 </tr>
             </thead>
