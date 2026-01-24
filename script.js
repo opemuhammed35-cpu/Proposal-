@@ -1,7 +1,9 @@
-class InventoryManagementSystem {
+class InventorySalesSystem {
     constructor() {
         this.products = JSON.parse(localStorage.getItem("products")) || [];
-        this.displayProducts();
+        this.sales = JSON.parse(localStorage.getItem("sales")) || [];
+        this.displayInventory();
+        this.displaySales();
     }
 
     addProduct() {
@@ -11,7 +13,7 @@ class InventoryManagementSystem {
         const price = Number(priceInput.value);
 
         if (!name || !category || quantity < 0 || !price) {
-            alert("Please fill all fields correctly");
+            alert("Fill all fields correctly");
             return;
         }
 
@@ -27,56 +29,81 @@ class InventoryManagementSystem {
         this.clearForm();
     }
 
-    getStockStatus(qty) {
-        if (qty === 0) {
-            return `<span class="out-stock">Out of Stock</span>`;
-        } else if (qty <= 5) {
-            return `<span class="low-stock">Low Stock</span>`;
-        } else {
-            return `<span class="in-stock">In Stock</span>`;
-        }
+    getStatus(qty) {
+        if (qty === 0) return `<span class="out-stock">Out of Stock</span>`;
+        if (qty <= 5) return `<span class="low-stock">Low Stock</span>`;
+        return `<span class="in-stock">In Stock</span>`;
     }
 
-    displayProducts(list = this.products) {
-        tableBody.innerHTML = "";
-        let total = 0;
+    displayInventory(list = this.products) {
+        inventoryBody.innerHTML = "";
 
         list.forEach(p => {
-            total += p.quantity * p.price;
-
-            tableBody.innerHTML += `
+            inventoryBody.innerHTML += `
                 <tr>
                     <td>${p.name}</td>
                     <td>${p.category}</td>
                     <td>${p.quantity}</td>
                     <td>₦${p.price}</td>
-                    <td>${this.getStockStatus(p.quantity)}</td>
+                    <td>${this.getStatus(p.quantity)}</td>
                     <td>
-                        <button class="primary" onclick="inventory.editProduct(${p.id})">Edit</button>
-                        <button class="danger" onclick="inventory.deleteProduct(${p.id})">Delete</button>
+                        <button class="primary" onclick="system.sellProduct(${p.id})">Sell</button>
+                    </td>
+                    <td>
+                        <button class="danger" onclick="system.deleteProduct(${p.id})">Delete</button>
                     </td>
                 </tr>
             `;
         });
-
-        totalValue.innerText = "Total Inventory Value: ₦" + total;
     }
 
-    editProduct(id) {
-        const p = this.products.find(p => p.id === id);
+    sellProduct(id) {
+        const product = this.products.find(p => p.id === id);
 
-        const name = prompt("Product name:", p.name);
-        const category = prompt("Category:", p.category);
-        const quantity = prompt("Quantity remaining:", p.quantity);
-        const price = prompt("Price:", p.price);
-
-        if (name && category && quantity >= 0 && price) {
-            p.name = name;
-            p.category = category;
-            p.quantity = Number(quantity);
-            p.price = Number(price);
-            this.save();
+        if (product.quantity === 0) {
+            alert("Product out of stock");
+            return;
         }
+
+        const qtySold = Number(prompt("Quantity to sell:"));
+
+        if (!qtySold || qtySold <= 0 || qtySold > product.quantity) {
+            alert("Invalid quantity");
+            return;
+        }
+
+        product.quantity -= qtySold;
+
+        this.sales.push({
+            product: product.name,
+            quantity: qtySold,
+            total: qtySold * product.price,
+            date: new Date().toLocaleDateString()
+        });
+
+        this.save();
+    }
+
+    displaySales() {
+        salesBody.innerHTML = "";
+        let total = 0;
+        const today = new Date().toLocaleDateString();
+
+        this.sales.forEach(s => {
+            if (s.date === today) {
+                total += s.total;
+                salesBody.innerHTML += `
+                    <tr>
+                        <td>${s.product}</td>
+                        <td>${s.quantity}</td>
+                        <td>₦${s.total}</td>
+                        <td>${s.date}</td>
+                    </tr>
+                `;
+            }
+        });
+
+        dailyTotal.innerText = "Total Sales Today: ₦" + total;
     }
 
     deleteProduct(id) {
@@ -85,15 +112,15 @@ class InventoryManagementSystem {
     }
 
     searchProduct() {
-        const keyword = search.value.toLowerCase();
+        const key = search.value.toLowerCase();
         const filtered = this.products.filter(p =>
-            p.name.toLowerCase().includes(keyword)
+            p.name.toLowerCase().includes(key)
         );
-        this.displayProducts(filtered);
+        this.displayInventory(filtered);
     }
 
     clearAll() {
-        if (confirm("Delete all inventory records?")) {
+        if (confirm("Clear all inventory?")) {
             this.products = [];
             this.save();
         }
@@ -101,7 +128,9 @@ class InventoryManagementSystem {
 
     save() {
         localStorage.setItem("products", JSON.stringify(this.products));
-        this.displayProducts();
+        localStorage.setItem("sales", JSON.stringify(this.sales));
+        this.displayInventory();
+        this.displaySales();
     }
 
     clearForm() {
@@ -117,8 +146,9 @@ const nameInput = document.getElementById("name");
 const categoryInput = document.getElementById("category");
 const quantityInput = document.getElementById("quantity");
 const priceInput = document.getElementById("price");
-const tableBody = document.getElementById("tableBody");
-const totalValue = document.getElementById("totalValue");
+const inventoryBody = document.getElementById("inventoryBody");
+const salesBody = document.getElementById("salesBody");
+const dailyTotal = document.getElementById("dailyTotal");
 const search = document.getElementById("search");
 
-const inventory = new InventoryManagementSystem();
+const system = new InventorySalesSystem();
