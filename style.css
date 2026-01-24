@@ -9,7 +9,7 @@ body {
 }
 
 .container {
-    max-width: 1100px;
+    max-width: 1200px;
     margin: auto;
     padding: 20px;
 }
@@ -80,17 +80,15 @@ th {
 
 td {
     padding: 10px;
-    text-align: center;
     border-bottom: 1px solid #ddd;
+    text-align: center;
 }
 
-/* Stock badges */
 .in-stock {
     background: #d4edda;
     color: #155724;
     padding: 6px 12px;
     border-radius: 20px;
-    font-size: 12px;
 }
 
 .low-stock {
@@ -98,7 +96,6 @@ td {
     color: #856404;
     padding: 6px 12px;
     border-radius: 20px;
-    font-size: 12px;
 }
 
 .out-stock {
@@ -106,16 +103,8 @@ td {
     color: #721c24;
     padding: 6px 12px;
     border-radius: 20px;
-    font-size: 12px;
 }
 
-.summary {
-    text-align: center;
-    color: white;
-    font-size: 18px;
-}
-
-/* Mobile */
 @media (max-width: 600px) {
     th, td {
         font-size: 13px;
