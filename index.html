@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inventory Management System</title>
+    <title>Inventory & Sales Ledger System</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <div class="container">
-    <h1>📦 Inventory Management System</h1>
+    <h1>📦 Inventory & Sales Ledger System</h1>
 
+    <!-- ADD PRODUCT -->
     <div class="card">
         <h2>Add Product</h2>
-
         <div class="form-grid">
             <input type="text" id="name" placeholder="Product Name">
 
@@ -36,16 +36,18 @@
             <input type="number" id="quantity" placeholder="Quantity">
             <input type="number" id="price" placeholder="Price">
         </div>
-
-        <button class="primary" onclick="inventory.addProduct()">Add Product</button>
+        <button class="primary" onclick="system.addProduct()">Add Product</button>
     </div>
 
+    <!-- SEARCH / CLEAR -->
     <div class="card actions">
-        <input type="text" id="search" placeholder="Search product..." onkeyup="inventory.searchProduct()">
-        <button class="danger" onclick="inventory.clearAll()">Clear All</button>
+        <input type="text" id="search" placeholder="Search product..." onkeyup="system.searchProduct()">
+        <button class="danger" onclick="system.clearAll()">Clear Inventory</button>
     </div>
 
+    <!-- INVENTORY TABLE -->
     <div class="card table-card">
+        <h2>Inventory</h2>
         <table>
             <thead>
                 <tr>
@@ -53,16 +55,30 @@
                     <th>Category</th>
                     <th>Qty Remaining</th>
                     <th>Price</th>
-                    <th>Stock Status</th>
+                    <th>Status</th>
+                    <th>Sell</th>
                     <th>Actions</th>
                 </tr>
             </thead>
-            <tbody id="tableBody"></tbody>
+            <tbody id="inventoryBody"></tbody>
         </table>
     </div>
 
-    <div class="summary">
-        <h3 id="totalValue"></h3>
+    <!-- SALES LEDGER -->
+    <div class="card table-card">
+        <h2>📒 Sales Ledger (Today)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Qty Sold</th>
+                    <th>Total Amount</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody id="salesBody"></tbody>
+        </table>
+        <h3 id="dailyTotal"></h3>
     </div>
 </div>
 
