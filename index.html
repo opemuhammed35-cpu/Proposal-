@@ -2,41 +2,51 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inventory Management System</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<h1>Inventory Management System</h1>
+<div class="container">
+    <h1>📦 Inventory Management System</h1>
 
-<div class="form-container">
-    <input type="text" id="name" placeholder="Product Name">
-    <input type="text" id="category" placeholder="Category">
-    <input type="number" id="quantity" placeholder="Quantity">
-    <input type="number" id="price" placeholder="Price">
-    <button onclick="inventory.addProduct()">Add Product</button>
+    <div class="card">
+        <h2>Add Product</h2>
+        <div class="form-grid">
+            <input type="text" id="name" placeholder="Product Name">
+            <input type="text" id="category" placeholder="Category">
+            <input type="number" id="quantity" placeholder="Quantity">
+            <input type="number" id="price" placeholder="Price">
+        </div>
+        <button class="primary" onclick="inventory.addProduct()">Add Product</button>
+    </div>
+
+    <div class="card actions">
+        <input type="text" id="search" placeholder="Search product..." onkeyup="inventory.searchProduct()">
+        <button class="danger" onclick="inventory.clearAll()">Clear All</button>
+    </div>
+
+    <div class="card table-card">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Qty</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+        </table>
+    </div>
+
+    <div class="summary">
+        <h3 id="totalValue"></h3>
+    </div>
 </div>
-
-<div class="controls">
-    <input type="text" id="search" placeholder="Search product..." onkeyup="inventory.searchProduct()">
-    <button onclick="inventory.clearAll()">Clear All</button>
-</div>
-
-<table>
-    <thead>
-        <tr>
-            <th>Name</th>
-            <th>Category</th>
-            <th>Quantity</th>
-            <th>Price</th>
-            <th>Status</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-    <tbody id="tableBody"></tbody>
-</table>
-
-<h3 id="totalValue"></h3>
 
 <script src="script.js"></script>
 </body>
