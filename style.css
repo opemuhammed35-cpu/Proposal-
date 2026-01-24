@@ -6,7 +6,6 @@ body {
     margin: 0;
     font-family: "Segoe UI", sans-serif;
     background: linear-gradient(120deg, #1e3c72, #2a5298);
-    color: #333;
 }
 
 .container {
@@ -18,7 +17,6 @@ body {
 h1 {
     text-align: center;
     color: white;
-    margin-bottom: 20px;
 }
 
 .card {
@@ -26,12 +24,7 @@ h1 {
     padding: 20px;
     border-radius: 12px;
     margin-bottom: 20px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-}
-
-.card h2 {
-    margin-top: 0;
-    color: #2a5298;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
 }
 
 .form-grid {
@@ -40,16 +33,10 @@ h1 {
     gap: 10px;
 }
 
-input {
+input, select {
     padding: 10px;
     border-radius: 8px;
     border: 1px solid #ccc;
-    font-size: 14px;
-}
-
-input:focus {
-    outline: none;
-    border-color: #2a5298;
 }
 
 button {
@@ -63,20 +50,11 @@ button {
 .primary {
     background: #2a5298;
     color: white;
-    margin-top: 15px;
-}
-
-.primary:hover {
-    background: #1e3c72;
 }
 
 .danger {
     background: #e63946;
     color: white;
-}
-
-.danger:hover {
-    background: #c53030;
 }
 
 .actions {
@@ -102,22 +80,31 @@ th {
 
 td {
     padding: 10px;
-    border-bottom: 1px solid #ddd;
     text-align: center;
+    border-bottom: 1px solid #ddd;
 }
 
-.status-good {
+/* Stock badges */
+.in-stock {
     background: #d4edda;
     color: #155724;
-    padding: 5px 10px;
+    padding: 6px 12px;
     border-radius: 20px;
     font-size: 12px;
 }
 
-.status-low {
+.low-stock {
+    background: #fff3cd;
+    color: #856404;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.out-stock {
     background: #f8d7da;
     color: #721c24;
-    padding: 5px 10px;
+    padding: 6px 12px;
     border-radius: 20px;
     font-size: 12px;
 }
@@ -128,12 +115,8 @@ td {
     font-size: 18px;
 }
 
-/* 📱 Mobile responsiveness */
+/* Mobile */
 @media (max-width: 600px) {
-    h1 {
-        font-size: 22px;
-    }
-
     th, td {
         font-size: 13px;
     }
